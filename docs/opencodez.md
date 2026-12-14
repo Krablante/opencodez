@@ -118,10 +118,12 @@ codex_gpt_6_1_sol
 codex_gpt_6_1_terra
 codex_gpt_6_2_sol
 codex_gpt_6_2_astra
+codex_gpt_6_3_astra
 ```
 
-The prompt library is reviewed against stable Codex `rust-v0.170.0`, using
+The prompt library is reviewed against stable Codex `rust-v0.177.4`, using
 `model_messages.instructions_template` from `codex-rs/models-manager/models.json`.
+GPT-6.3 Astra has its own template.
 GPT-6.2 Sol and Astra share one template. GPT-6.1 Terra shares GPT-6 Astra's
 template; GPT-6 Sol, Luna, and GPT-6.1 Sol retain their distinct templates.
 GPT-5.6 Luna, Terra, and Sol share one template and retain their selector names.
@@ -151,7 +153,7 @@ upstream builtin registry in `session/system.ts` together. The upstream
 `gpt-astra` builtin remains separately selectable and is the provider fallback
 for GPT-6 when no OpenCodez System is selected by configuration.
 
-**По-русски.** Встроенные пресеты сверены со стабильным Codex `0.170.0` и
+**По-русски.** Встроенные пресеты сверены со стабильным Codex `0.177.4` и
 адаптированы под инструменты OpenCodez. GPT-6.2 Sol и Astra используют общий
 исходный шаблон, а GPT-6.1 Terra — шаблон GPT-6 Astra. Старый встроенный пресет
 GPT-5.5 убран из списка; сохранённые обращения к нему используют GPT-6.2 Sol.
@@ -188,6 +190,7 @@ gpt-6.1-sol -> codex_gpt_6_1_sol
 gpt-6.1-terra -> codex_gpt_6_1_terra
 gpt-6.2-sol -> codex_gpt_6_2_sol
 gpt-6.2-astra -> codex_gpt_6_2_astra
+gpt-6.3-astra -> codex_gpt_6_3_astra
 ```
 
 Users can override defaults in `~/.config/opencodez/opencode.jsonc`:
@@ -247,7 +250,9 @@ value so its provider adapter is rebuilt with one unambiguous mode.
 
 In `codex` mode, the authenticated Codex `/models` catalog is the live source
 for model context, automatic-compaction limits, `comp_hash`, and Responses Lite
-support. OpenCodez caches one account-scoped catalog for five minutes, deduplicates concurrent
+support. Catalog requests send the numeric client version because the endpoint
+rejects the OpenCodez version suffix. OpenCodez caches one account-scoped catalog
+for five minutes, deduplicates concurrent
 refreshes, and marks it stale whenever a Responses stream reports a different
 `x-models-etag`. A request without verified account identity can use its fresh
 catalog response but never stores it for reuse. A failed account-scoped refresh
@@ -283,7 +288,7 @@ In Codex wire mode, an omitted `service_tier` uses the authenticated model
 profile's `default_service_tier`, frozen with the other turn settings. The
 bundled GPT-6 Sol and Luna fallback profiles default to `priority`, matching
 Codex `rust-v0.170.0`. GPT-6.1 Sol, GPT-6.1 Terra, and GPT-6.2 Sol have a
-500k default working window. GPT-6.2 Astra defaults to 272k. Their maximum is
+500k default working window. GPT-6.2 Astra and GPT-6.3 Astra default to 272k. Their maximum is
 872k, with `comp_hash: "3000"`, Responses Lite, and no default service tier.
 An explicit request tier, including `default` or `auto`, wins. HTTP, WebSocket,
 routing hints, and remote compaction use the same lowered

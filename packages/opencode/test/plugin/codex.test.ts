@@ -365,6 +365,7 @@ describe("plugin.codex", () => {
     ["gpt-6.1-terra", true],
     ["gpt-6.2-sol", true],
     ["gpt-6.2-astra", true],
+    ["gpt-6.3-astra", true],
     ["gpt-6-astra", true],
     ["gpt-6", true],
     ["gpt-6.0-astra", true],
@@ -404,6 +405,7 @@ describe("plugin.codex", () => {
     ["gpt-6.1-terra", 500_000],
     ["gpt-6.2-sol", 500_000],
     ["gpt-6.2-astra", 272_000],
+    ["gpt-6.3-astra", 272_000],
   ])("preserves Lite requests and context ceilings for %s without a live catalog", (id, contextWindow) => {
     expect(CodexResponsesCatalog.resolveID(id)).toEqual({
       modelID: id,

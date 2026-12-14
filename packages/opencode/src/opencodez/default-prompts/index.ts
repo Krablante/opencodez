@@ -9,6 +9,7 @@ import CODEX_GPT_6_SOL from "./core/codex_gpt_6_sol.md" with { type: "text" }
 import CODEX_GPT_6_LUNA from "./core/codex_gpt_6_luna.md" with { type: "text" }
 import CODEX_GPT_6_1_SOL from "./core/codex_gpt_6_1_sol.md" with { type: "text" }
 import CODEX_GPT_6_2_SOL from "./core/codex_gpt_6_2_sol.md" with { type: "text" }
+import CODEX_GPT_6_3_ASTRA from "./core/codex_gpt_6_3_astra.md" with { type: "text" }
 
 export const defaultPromptAssets = {
   core: {
@@ -26,5 +27,6 @@ export const defaultPromptAssets = {
     "codex_gpt_6_1_terra.md": CODEX_GPT_6_ASTRA,
     "codex_gpt_6_2_sol.md": CODEX_GPT_6_2_SOL,
     "codex_gpt_6_2_astra.md": CODEX_GPT_6_2_SOL,
+    "codex_gpt_6_3_astra.md": CODEX_GPT_6_3_ASTRA,
   },
 } as const

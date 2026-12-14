@@ -92,16 +92,16 @@ const FALLBACK_PROFILES: Profile[] = [
     responsesLite: true,
     defaultServiceTier: "priority",
   })),
-  {
-    modelID: "gpt-6.1-sol",
+  ...["gpt-6.1-sol", "gpt-6.1-terra", "gpt-6.2-sol"].map((modelID) => ({
+    modelID,
     contextWindow: 500_000,
     maxContextWindow: 872_000,
     compHash: "3000",
     responsesLite: true,
-  },
-  ...["gpt-6.1-terra", "gpt-6.2-sol", "gpt-6.2-astra"].map((modelID) => ({
+  })),
+  ...["gpt-6.2-astra", "gpt-6.3-astra"].map((modelID) => ({
     modelID,
-    contextWindow: modelID === "gpt-6.2-astra" ? 272_000 : 500_000,
+    contextWindow: 272_000,
     maxContextWindow: 872_000,
     compHash: "3000",
     responsesLite: true,
@@ -296,7 +296,8 @@ async function load(input: {
   const previous = input.store ? cache.get(input.accountKey) : undefined
   const url = new URL(input.endpoint)
   url.pathname = url.pathname.replace(/responses\/?$/, "models")
-  url.searchParams.set("client_version", InstallationVersion)
+  // The ChatGPT catalog rejects SemVer build metadata and prerelease suffixes.
+  url.searchParams.set("client_version", InstallationVersion.replace(/[-+].*$/, ""))
   const headers = new Headers({
     authorization: `Bearer ${input.auth.access}`,
     originator: "codex_cli_rs",

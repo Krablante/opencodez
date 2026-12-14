@@ -18,6 +18,7 @@ describe("OpenCodezSession", () => {
     ["gpt-6.1-terra", "codex_gpt_6_1_terra"],
     ["gpt-6.2-sol", "codex_gpt_6_2_sol"],
     ["gpt-6.2-astra", "codex_gpt_6_2_astra"],
+    ["gpt-6.3-astra", "codex_gpt_6_3_astra"],
   ])("maps %s to %s", (modelID, system) => {
     expect(OpenCodezSession.effective({ config: {}, model: model(modelID) })).toMatchObject({
       system,
